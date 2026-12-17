@@ -1,4 +1,4 @@
-name: Byg og udgiv TestWebApk2
+name: Byg og udgiv TestWebApk3
 
 on:
   push:
@@ -49,7 +49,7 @@ jobs:
 
       - name: Build Flutter Web
         run: |
-          flutter build web --release --base-href "/TestWebApk2/" \
+          flutter build web --release --base-href "/TestWebApk3/" \
             --dart-define=SUPABASE_URL="${{ secrets.SUPABASE_URL }}" \
             --dart-define=SUPABASE_ANON_KEY="${{ secrets.SUPABASE_ANON_KEY }}" \
             --dart-define=BUILD_TAG="${{ steps.build_tag.outputs.tag }}"
@@ -72,19 +72,19 @@ jobs:
       - name: Prepare release APK
         run: |
           mkdir -p dist
-          cp build/app/outputs/flutter-apk/app-release.apk dist/TestWebApk2.apk
+          cp build/app/outputs/flutter-apk/app-release.apk dist/TestWebApk3.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TestWebApk2-${{ steps.build_tag.outputs.tag }}-apk
-          path: dist/TestWebApk2.apk
+          name: TestWebApk3-${{ steps.build_tag.outputs.tag }}-apk
+          path: dist/TestWebApk3.apk
           retention-days: 30
 
       - name: Publish GitHub Release with APK
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.build_tag.outputs.tag }}
-          name: TestWebApk2 ${{ steps.build_tag.outputs.tag }}
-          files: dist/TestWebApk2.apk
+          name: TestWebApk3 ${{ steps.build_tag.outputs.tag }}
+          files: dist/TestWebApk3.apk
           make_latest: true

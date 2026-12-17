@@ -1,9 +1,9 @@
 {
-  "name": "TestWebApk2",
-  "short_name": "TestWebApk2",
+  "name": "TestWebApk3",
+  "short_name": "TestWebApk3",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#F6F6F9",
   "theme_color": "#6B5368",
-  "description": "TestWebApk2 lommeregner til Web og Android."
+  "description": "TestWebApk3 lommeregner til Web og Android."
 }

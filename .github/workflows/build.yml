@@ -34,17 +34,16 @@ jobs:
         id: build_tag
         run: |
           ymd=$(date -u +%y%m%d)
-          git fetch origin gh-pages --depth=1 || true
-          tag="${ymd}a"
-          if git rev-parse --verify origin/gh-pages >/dev/null 2>&1; then
-            for ch in a b c d e f g h i j k l m n o p q r s t u v w x y z; do
-              cand="${ymd}${ch}"
-              if ! git grep -q "$cand" origin/gh-pages -- main.dart.js 2>/dev/null; then
-                tag="$cand"
-                break
-              fi
-            done
-          fi
+          git fetch --tags --quiet || true
+          # x = første ubrugte løbebogstav for dagen, ud fra tags (v261217a, v261217b, ...),
+          # så hver byg på dagen får sit eget bogstav: a, b, c, ...
+          tag="${ymd}z"
+          for ch in a b c d e f g h i j k l m n o p q r s t u v w x y z; do
+            if [ -z "$(git tag --list "v${ymd}${ch}")" ]; then
+              tag="${ymd}${ch}"
+              break
+            fi
+          done
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Build Flutter Web

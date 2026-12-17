@@ -1,7 +1,7 @@
 # TestWebApk3
 
-Testprojekt til **remote-only workflow** med Google Jules, GitHub og GitHub
-Actions baseret på lommeregner-appen fra `TestWebApk`.
+Lommeregner-app til **Flutter Web og Android**, bygget og udgivet med GitHub
+Actions, baseret på lommeregner-appen fra `TestWebApk`.
 
 Overflyttet fra `TestWebApk2` (fuld git-historik og tags med). Supabase-
 tabellen `public.testwebapk_beregninger` er fælles for begge projekter.

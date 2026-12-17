@@ -1,7 +1,7 @@
-# TestWebApk2 — Projektinstruktioner
+# TestWebApk3 — Projektinstruktioner
 
 ## Overblik
-- Appen er en videnskabelig lommeregner med portræt-layout til både Flutter Web (`gh-pages`) og Android APK (`TestWebApk2.apk`).
+- Appen er en videnskabelig lommeregner med portræt-layout til både Flutter Web (`gh-pages`) og Android APK (`TestWebApk3.apk`).
 - Historik synkroniseres mod Supabase-tabellen `public.testwebapk_beregninger`.
 
 ## Android & GitHub Actions (`.github/workflows/build.yml`)

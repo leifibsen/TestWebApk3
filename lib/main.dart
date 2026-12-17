@@ -34,7 +34,7 @@ class TestWebApkApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'TestWebApk2 Lommeregner (Cloud)',
+      title: 'TestWebApk3 Lommeregner (Cloud)',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
@@ -479,7 +479,7 @@ class _LommeregnerSideState extends State<LommeregnerSide> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Om TestWebApk2 Lommeregner'),
+          title: const Text('Om TestWebApk3 Lommeregner'),
           content: const Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
